@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,6 +8,28 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  color-scheme: light;
+
+  --color-navy-950: #06121E;
+  --color-navy-900: #0B1B2D;
+  --color-navy-850: #0E2137;
+  --color-navy-800: #122841;
+  --color-navy-700: #1B385B;
+  
+  --color-maritime-600: #1D5A8E;
+  --color-maritime-500: #2A72B2;
+  --color-maritime-100: #E5F0FA;
+
+  --color-gold-600: #A67D1E;
+  --color-gold-500: #C59B27;
+  --color-gold-400: #D9B244;
+  --color-gold-100: #F9F2DD;
+
+  --color-warm-canvas: #FAF7F2;
+  --color-warm-card: #FFFFFF;
+  --color-warm-border: #EDE7DC;
+  --color-text-main: #081422;
+  --color-text-muted: #475569;
 
   --font-poppins: var(--font-poppins);
   --font-montserrat: var(--font-montserrat);
@@ -50,12 +73,59 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-navy-950: #06121E;
+  --color-navy-900: #0B1B2D;
+  --color-navy-850: #0E2137;
+  --color-navy-800: #122841;
+  --color-navy-700: #1B385B;
+  --color-navy-600: #264D7A;
+  --color-navy-500: #346399;
+  --color-navy-400: #4A6F98;
+  --color-navy-300: #7D99B6;
+  --color-navy-200: #94A3B8;
+
+  --color-maritime-600: #1D5A8E;
+  --color-maritime-500: #2A72B2;
+  --color-maritime-400: #4A8ECE;
+  --color-maritime-300: #7EAFDE;
+  --color-maritime-100: #E5F0FA;
+  --color-maritime-50: #F2F7FD;
+
+  --color-gold-700: #876313;
+  --color-gold-600: #A67D1E;
+  --color-gold-500: #C59B27;
+  --color-gold-400: #D9B244;
+  --color-gold-300: #E7C873;
+  --color-gold-200: #F1DC9F;
+  --color-gold-100: #F9F2DD;
+  --color-gold-50: #FCF9F0;
+
+  --color-warm-900: #24201A;
+  --color-warm-800: #3C362F;
+  --color-warm-700: #5A5248;
+  --color-warm-600: #7B7164;
+  --color-warm-500: #A39889;
+  --color-warm-400: #C8BEB1;
+  --color-warm-300: #DFD7CB;
+  --color-warm-200: #EDE7DC;
+  --color-warm-100: #FAF7F2;
+  --color-warm-50: #FCFAF7;
+
+  --shadow-subtle: 0 1px 3px 0 rgba(6, 18, 30, 0.05), 0 1px 2px -1px rgba(6, 18, 30, 0.04);
+  --shadow-card: 0 4px 20px -2px rgba(6, 18, 30, 0.06), 0 2px 6px -1px rgba(6, 18, 30, 0.03);
+  --shadow-elevated: 0 12px 32px -4px rgba(6, 18, 30, 0.12), 0 4px 12px -2px rgba(6, 18, 30, 0.06);
+  --shadow-brass-glow: 0 0 20px -2px rgba(197, 155, 39, 0.25);
+}
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -63,4 +133,12 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-warm-canvas);
+  color: var(--color-text-main);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
 }

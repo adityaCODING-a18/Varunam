@@ -6,6 +6,7 @@ import useDeviceType from '../../../hooks/useDeviceType'; // <-- Adjust path if 
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Footer } from '../Component/Footer';
 
 const Page = () => {
   const [data, setData] = useState([]);
@@ -29,26 +30,28 @@ const Page = () => {
   if (deviceType === "unknown") return null;
 
   return (
-    <div className="bg-[#D4FFFD] w-screen min-h-screen overflow-x-hidden m-0 p-0 text-black">
+    <div className="min-h-screen overflow-x-hidden bg-warm-100 text-navy-950">
       <Navbar />
-      <p className='text-xl 2xl:text-3xl font-bold text-center text-[#09817F] font-[poppins] mt-10 p-2'>
-        Welcome to Our Blog Section of Varunam
-      </p>
-
-      <div className="flex flex-wrap justify-center gap-6 px-4 py-10">
+      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">Ideas for curious minds</p>
+          <h1 className="mt-3 font-display text-3xl font-black tracking-tight text-navy-950 sm:text-4xl">The Varunam Journal</h1>
+          <p className="mt-3 text-base leading-relaxed text-navy-700">Learning insights, student stories, and practical ideas from our community.</p>
+        </div>
+      <div className="grid gap-6 md:grid-cols-2">
         {data &&
           data.map((item, index) => (
             <div
               key={index}
-              className="bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-3xl shadow-lg max-w-[90vw] w-full flex flex-col gap-4"
+              className="flex w-full flex-col gap-4 overflow-hidden rounded-2xl border border-warm-200 bg-white p-4 shadow-subtle transition-shadow hover:shadow-card sm:p-6"
             >
               {/* Title */}
-              <h2 className="text-xl sm:text-2xl 2xl:text-3xl font-extrabold font-[lato] text-center text-gray-800">
+              <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">
                 {item.title}
               </h2>
 
               {/* Image (TV-aware width) */}
-              <div className={`mx-auto aspect-[16/9] w-full ${isTv ? "2xl:w-[50%] max-h-[40%]" : "2xl:w-[80%]"} rounded-2xl overflow-hidden`}>
+              <div className={`mx-auto aspect-[16/9] w-full ${isTv ? "2xl:w-[50%] max-h-[40%]" : "2xl:w-[80%]"} overflow-hidden rounded-xl bg-warm-100`}>
                 <img
                   src={item.image}
                   alt={item.title}
@@ -58,14 +61,14 @@ const Page = () => {
               </div>
 
               {/* Description */}
-              <div className="text-base sm:text-lg font-[lato] text-gray-800 text-justify">
+              <div className="prose max-w-none text-sm leading-relaxed text-navy-800 sm:text-base">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {item.description}
                 </ReactMarkdown>
               </div>
 
               {/* Author */}
-              <p className="text-sm sm:text-base font-[lato] text-gray-600 text-center flex items-center justify-center gap-1">
+              <p className="flex items-center justify-center gap-1 border-t border-warm-200 pt-3 text-sm text-navy-600">
                 {item.author}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -82,7 +85,14 @@ const Page = () => {
               </p>
             </div>
           ))}
+        {data.length === 0 && (
+          <p className="rounded-2xl border border-dashed border-warm-300 bg-white p-8 text-center text-sm text-navy-600 md:col-span-2">
+            No articles are available yet. Please check back soon.
+          </p>
+        )}
       </div>
+      </main>
+      <Footer />
     </div>
   );
 };

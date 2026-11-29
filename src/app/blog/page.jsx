@@ -7,16 +7,7 @@ export const metadata = {
   openGraph: {
     title: 'Varunam Blog – Educational Articles & Stories',
     description: 'Explore a collection of thought-provoking blog posts from the Varunam platform. Learn, grow, and stay inspired.',
-    url: 'https://yourdomain.com/blog',
     siteName: 'Varunam',
-    images: [
-      {
-        url: 'https://yourdomain.com/og/blog.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Varunam Blog Preview',
-      },
-    ],
     type: 'website',
   },
 };

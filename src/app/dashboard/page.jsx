@@ -7,17 +7,8 @@ export const metadata = {
   openGraph: {
     title: 'Dashboard | Varunam',
     description: 'Welcome to your personalized learning dashboard.',
-    url: 'https://varunam.com/dashboard',
     siteName: 'Varunam',
     type: 'website',
-    images: [
-      {
-        url: 'https://varnuam.com/og/dashboard.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Varunam Dashboard Preview',
-      },
-    ],
   },
 };
 

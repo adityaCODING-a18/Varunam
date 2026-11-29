@@ -4,8 +4,9 @@
   import { useRouter } from 'next/navigation'
   import { useForm } from 'react-hook-form'
   import { zodResolver } from '@hookform/resolvers/zod'
-  import { signUpSchema } from '@/schemas/signUpSchema'
+  import { signUpSchema } from '../../../schemas/signUpSchema'
   import { useState } from 'react'
+  import Navbar from "../../Component/Navbar"
 
   const SignUpPage = () => {
 
@@ -73,20 +74,22 @@
 
     return (
       <>
-        <div className="min-h-screen w-screen bg-gradient-to-b from-[#D4FFFD] to-[#BFF7F5] flex justify-center items-center p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-6 sm:p-10 flex flex-col gap-6">
+        <div className="min-h-screen bg-warm-100">
+          <Navbar />
+          <main className="flex items-center justify-center bg-gradient-to-br from-warm-100 via-warm-50 to-gold-50 p-4 py-10">
+          <div className="flex w-full max-w-2xl flex-col gap-6 rounded-3xl border border-warm-200 bg-white p-6 shadow-elevated sm:p-10">
 
             {/* Logo */}
             <div className="flex justify-center">
               <img
                 src="/signin logo.png"
                 alt="Varunam Logo"
-                className="w-[70vw] sm:w-[50vw] lg:w-[30vw]"
+                className="w-52 sm:w-60"
               />
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl font-bold text-center text-[#09817F] font-[poppins]">
+            <h1 className="text-center font-display text-2xl font-black text-navy-950 sm:text-3xl">
               Register Your Account on Varunam
             </h1>
 
@@ -97,16 +100,16 @@
                 <img
                   src={preview}
                   alt="User Preview"
-                  className="w-32 h-32 rounded-full object-cover border-4 border-[#09817F] shadow-md"
+                  className="h-28 w-28 rounded-full border-4 border-gold-400 object-cover shadow-card"
                 />
-                <label className="text-sm font-semibold text-gray-700 font-[poppins]">
+                <label className="text-sm font-semibold text-navy-800">
                   Upload Your Display Picture:
                 </label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
-                  className="border border-gray-300 rounded-lg p-1 text-sm text-black focus:ring-2 focus:ring-[#09817F] outline-none"
+                  className="rounded-lg border border-warm-300 p-2 text-sm text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
                 />
                 <p className="text-red-500 text-sm">{errors.avatar?.message}</p>
               </div>
@@ -115,46 +118,46 @@
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Username */}
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-medium text-gray-700">Username</label>
+                  <label className="text-sm font-semibold text-navy-800">Username</label>
                   <input
                     type="text"
                     {...register("username")}
-                    className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-[#09817F] outline-none text-black font-[lato]"
+                    className="rounded-lg border border-warm-300 p-2 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
                   />
                   <p className="text-red-500 text-xs">{errors.username?.message}</p>
                 </div>
 
                 {/* Fullname */}
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-medium text-gray-700">Full Name</label>
+                  <label className="text-sm font-semibold text-navy-800">Full Name</label>
                   <input
                     type="text"
                     {...register("fullname")}
-                    className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-[#09817F] outline-none text-black font-[lato]"
+                    className="rounded-lg border border-warm-300 p-2 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
                   />
                   <p className="text-red-500 text-xs">{errors.fullname?.message}</p>
                 </div>
 
                 {/* Email */}
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-medium text-gray-700">Email</label>
+                  <label className="text-sm font-semibold text-navy-800">Email</label>
                   <input
                     type="email"
                     {...register("email")}
-                    className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-[#09817F] outline-none text-black font-[lato]"
+                    className="rounded-lg border border-warm-300 p-2 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
                   />
                   <p className="text-red-500 text-xs">{errors.email?.message}</p>
                 </div>
 
                 {/* Standard */}
                 <div className="flex flex-col gap-1">
-                  <label className="text-sm font-medium text-gray-700">Standard</label>
+                  <label className="text-sm font-semibold text-navy-800">Standard</label>
                   <input
                     type="number"
                     {...register("standard")}
-                    className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-[#09817F] outline-none text-black font-[lato]"
+                    className="rounded-lg border border-warm-300 p-2 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
                   />
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-navy-600">
                     If you are a team member, enter any class between 6 to 12.
                     It will not be saved.
                   </p>
@@ -163,11 +166,11 @@
 
                 {/* Signup As */}
                 <div className="flex flex-col gap-1 sm:col-span-2">
-                  <label className="text-sm font-medium text-gray-700">Sign Up As</label>
+                  <label className="text-sm font-semibold text-navy-800">Sign Up As</label>
                   <select
                     defaultValue="student"
                     {...register("signUpAs")}
-                    className="border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-[#09817F] outline-none text-black font-[lato]"
+                    className="rounded-lg border border-warm-300 p-2 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
                   >
                     <option value="student">Student</option>
                     <option value="teamMember">Team Member</option>
@@ -179,13 +182,14 @@
               {!loading && (
                 <button
                   type="submit"
-                  className="bg-gradient-to-r from-[#00f4e9] to-[#09817F] text-white font-semibold py-2 px-4 rounded-lg hover:opacity-90 transition-all duration-300 shadow-md"
+                  className="rounded-xl border border-navy-950 bg-navy-900 px-4 py-3 font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2"
                 >
                   Register
                 </button>
               )}
             </form>
           </div>
+          </main>
         </div>
       </>
 

@@ -79,14 +79,19 @@ const DeleteContent = () => {
   const selectedType = watch("content_type");
 
   return (
-    <div className="bg-[#D4FFFD] w-screen min-h-screen overflow-x-hidden text-black font-[poppins]">
+    <div className="min-h-screen overflow-x-hidden bg-warm-100 text-navy-950">
       <Navbar />
-      <div className="flex justify-center items-center m-10">
-        <form onSubmit={handleSubmit(onSubmit)}>
+      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+      <div className="rounded-3xl border border-warm-200 bg-white p-6 shadow-card sm:p-8">
+        <h1 className="font-display text-2xl font-black text-navy-950 sm:text-3xl">Manage published content</h1>
+        <p className="mt-2 text-sm leading-relaxed text-navy-700">Choose an item type, then provide its caption or title to locate it.</p>
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="flex-1">
           <label htmlFor="content_type">Select your content type:&nbsp;</label>
           <select
             id="content_type"
             {...register("content_type", { required: true })}
+            className="mt-2 w-full rounded-xl border border-warm-300 bg-white p-3 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200"
           >
             <option value="">-- Select your content type --</option>
             <option value="image">Image</option>
@@ -94,34 +99,36 @@ const DeleteContent = () => {
             <option value="article">Article</option>
           </select>
 
-          <p>Selected: {selectedType}</p>
-
           {!isSelected && (<input
             type="submit"
             value="Submit"
-            className="mt-3 border px-4 py-1 cursor-pointer bg-white hover:bg-gray-200 rounded"
+            className="cursor-pointer rounded-xl border border-navy-950 bg-navy-900 px-5 py-3 font-semibold text-white transition-colors hover:bg-navy-800"
           />)}
+          </div>
         </form>
       </div>
 
-      <h2 className="text-2xl font-bold text-center mb-4">Instructions to Delete Content</h2>
-      <ul className="list-disc list-inside mb-4 px-10">
+      <section className="mt-6 rounded-2xl border border-warm-200 bg-white p-6">
+      <h2 className="text-xl font-bold text-navy-950">Instructions</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-navy-700">
         <li>Make sure you have selected the correct content type.</li>
         <li>Remember that if your deleting Image or Video then type caption in query parameter or if deleting an Article then type title of that article in query parameter.</li>
       </ul>
       <p></p>
 
-      <form onSubmit={handleQuerySubmit(onQuerySubmit)} className="flex flex-col items-center justify-center space-y-4">
+      <form onSubmit={handleQuerySubmit(onQuerySubmit)} className="mt-5 flex flex-col items-start gap-4 sm:flex-row">
         <div className="flex flex-col items-center gap-5">
           <input
             type="text"
             placeholder="type your query of caption or title here..."
             {...registerQuery("query", { required: true })}
-            className="border-2 border-gray-300 rounded-md p-2 w-[60vw] inline"
+            className="w-full rounded-xl border border-warm-300 p-3 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200 sm:w-[min(60vw,36rem)]"
           />
         </div>
+        <button type="submit" className="rounded-xl border border-navy-950 bg-navy-900 px-5 py-3 font-semibold text-white transition-colors hover:bg-navy-800">Find content</button>
       </form>
-
+      </section>
+      </main>
     </div>
   );
 };

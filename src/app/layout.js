@@ -67,9 +67,9 @@ export const metadata = {
   description:
     "Varunam is a leading coaching institute in Jehanabad, Bihar, helping students from Class 6 to 12 excel in boards and competitive exams with expert faculty, innovative teaching methods, and personal attention.",
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 };
 

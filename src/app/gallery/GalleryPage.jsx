@@ -1,41 +1,38 @@
 "use client"
-import React from 'react'
-import Navbar from '../Component/Navbar'
+import React from 'react';
+import Link from 'next/link';
+import Navbar from '../Component/Navbar';
+import { Images, Video, ArrowRight } from 'lucide-react';
+import { Footer } from '../Component/Footer';
 
-
-const page = () => {
+const Page = () => {
   return (
-    <>
-      <div className="bg-[#D4FFFD] w-screen h-screen overflow-x-hidden m-0 p-0 text-black">
-        <Navbar />
-        <p className='text-xl 2xl:text-3xl font-bold text-center text-[#09817F] font-[poppins] mt-10'>
-          Welcome to Our Beautiful Memorizes Collection of Varunam
-        </p>
-        <div className="p-5 rounded-2xl flex justify-center mt-5 gap-10 bg-white/80 backdrop-sepia-0 max-w-[80vw] 2xl:max-w-[40vw] mx-auto">
-          <button onClick={() => { window.location.href = "/gallery/images" }} className='bg-white hover:bg-gray-100 text-black font-semibold py-2 px-4 border border-gray-400 rounded'>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="size-5 inline">
-              <path fillRule="evenodd" d="M1 5.25A2.25 2.25 0 0 1 3.25 3h13.5A2.25 2.25 0 0 1 19 5.25v9.5A2.25 2.25 0 0 1 16.75 17H3.25A2.25 2.25 0 0 1 1 14.75v-9.5Zm1.5 5.81v3.69c0 .414.336.75.75.75h13.5a.75.75 0 0 0 .75-.75v-2.69l-2.22-2.219a.75.75 0 0 0-1.06 0l-1.91 1.909.47.47a.75.75 0 1 1-1.06 1.06L6.53 8.091a.75.75 0 0 0-1.06 0l-2.97 2.97ZM12 7a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" clipRule="evenodd" />
-            </svg>
-            <span className='ml-2'>
-              <p className='font-[poppins] inline'>View Images</p>
-            </span>
-          </button>
-          <button onClick={() => { window.location.href = "/gallery/videos" }} className='bg-white hover:bg-gray-100 text-black font-semibold py-2 px-4 border border-gray-400 rounded'>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="size-5 inline">
-              <path d="M3.25 4A2.25 2.25 0 0 0 1 6.25v7.5A2.25 2.25 0 0 0 3.25 16h7.5A2.25 2.25 0 0 0 13 13.75v-7.5A2.25 2.25 0 0 0 10.75 4h-7.5ZM19 4.75a.75.75 0 0 0-1.28-.53l-3 3a.75.75 0 0 0-.22.53v4.5c0 .199.079.39.22.53l3 3a.75.75 0 0 0 1.28-.53V4.75Z" />
-            </svg>
-
-            <span className='ml-2'>
-              <p className='font-[poppins] inline'>View Videos</p>
-            </span>
-          </button>
+    <div className="min-h-screen bg-warm-100 text-navy-950">
+      <Navbar />
+      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">Life at Varunam</p>
+          <h1 className="mt-3 font-display text-3xl font-black tracking-tight sm:text-4xl">Moments worth remembering.</h1>
+          <p className="mt-4 text-base leading-relaxed text-navy-700">Take a look at the people, learning, and experiences that make our community.</p>
         </div>
+        <div className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+          <Link href="/gallery/images" className="group rounded-2xl border border-warm-200 bg-white p-7 shadow-subtle transition-all hover:-translate-y-1 hover:shadow-card sm:p-9">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-950 text-gold-400"><Images className="h-6 w-6" /></span>
+            <h2 className="mt-6 text-xl font-bold text-navy-950">Photo gallery</h2>
+            <p className="mt-2 text-sm leading-relaxed text-navy-700">Browse classroom and community moments captured in photos.</p>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-700">View photos <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          </Link>
+          <Link href="/gallery/videos" className="group rounded-2xl border border-warm-200 bg-white p-7 shadow-subtle transition-all hover:-translate-y-1 hover:shadow-card sm:p-9">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-950 text-gold-400"><Video className="h-6 w-6" /></span>
+            <h2 className="mt-6 text-xl font-bold text-navy-950">Video gallery</h2>
+            <p className="mt-2 text-sm leading-relaxed text-navy-700">Watch highlights and shared experiences from the Varunam community.</p>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-700">Watch videos <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          </Link>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
-        <p className='text-md 2xl:text-lg font-bold text-center font-[poppins] mt-10'>Please select on them so that, you can view what you want</p>
-
-      </div>
-    </>
-  )
-}
-
-export default page
+export default Page;

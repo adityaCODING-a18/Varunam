@@ -1,104 +1,111 @@
 'use client';
-import React, { useState } from 'react';
-import Image from 'next/image';
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { Compass, Menu, X } from 'lucide-react';
+import Image from 'next/image';
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/aboutus' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Resources', href: '/resources' },
+  { label: 'Free classes', href: '/freeclasses' },
+];
 
 const Navbar = () => {
-    const router = useRouter();
-    const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    return (
-        <>
-            <nav className="z-50 w-[95vw] 2xl:w-[85vw] h-[6vh] sm:h-[8vh] lg:h-[13vh] 2xl:h-[8vh] p-0.5 py-1 m-auto mt-2 flex items-center justify-between bg-white text-black drop-shadow-lg/50 rounded-md fixed top-0 right-0 left-0">
-                <div className="flex items-center grow-2 ">
-                    <button onClick={() => setMenuOpen(!menuOpen)}>
-                        <Image
-                            src="/menu.png"
-                            alt="menu"
-                            width={32}
-                            height={22}
-                            quality={100}
-                            priority
-                            className="w-8 h-6 object-contain sm:w-20 sm:h-12 xl:h-8 cursor-pointer"
-                        />
-                    </button>
-                    <div className='flex flex-center items-center gap-2 sm:gap-4'>
-                        <Image
-                            src="/icon.png"
-                            alt="icon"
-                            width={48}
-                            height={48}
-                            quality={100}
-                            priority
-                            className="w-12 h-12 object-cover mb-1 ml-0 2xl:pl-8 sm:w-20 sm:h-20 xl:h-14"
-                        />
-                        <Image
-                            src="/line 1.png"
-                            alt="line"
-                            width={2}
-                            height={12}
-                            quality={100}
-                            className="object-contain h-10 m-0 p-0 sm:h-14 sm:w-1 xl:h-12"
-                        />
-                        <p className="text-[#1B2440] text-3xl font-extrabold font-[rowdies] pt-1 sm:text-5xl xl:text-4xl">
-                            Varunam
-                        </p>
-                    </div>
-                </div>
+  return (
+    <header className="sticky top-0 z-50 border-b border-warm-200 bg-white/95 shadow-subtle backdrop-blur-md">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:min-h-20 lg:px-8"
+      >
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-950 text-gold-400 shadow-subtle">
+            <div className="w-10 h-10 bg-white rounded-xl bg-gradient-to-br border border-navy-800 ring-1 ring-gold-500/30 flex items-center justify-center text-gold-400 shadow-subtle transition-all duration-200 group-hover:scale-105 group-hover:ring-gold-500/60">
+              <Image
+                src="/icon.png"
+                alt=""
+                width={48}
+                height={48}
+                className="h-8 w-8 object-contain"
+                aria-hidden="true"
+              />
+            </div>
+          </span>
+          <span className="leading-tight">
+            <span className="block font-display text-lg font-black tracking-tight text-navy-950 sm:text-xl">VARUNAM</span>
+            <span className="block text-[9px] font-extrabold uppercase tracking-[0.2em] text-gold-700">For Victory</span>
+          </span>
+        </Link>
 
-                <div className="flex items-center gap-1 mr-2 sm:gap-5 sm:mr-4">
-                    <a href="tel:+919128847256">
-                        <Image
-                            src="/phone.png"
-                            alt="phone"
-                            width={24}
-                            height={24}
-                            quality={100}
-                            className="object-contain sm:w-10 sm:h-10 xl:h-8 cursor-pointer"
-                        />
-                    </a>
-                    <button className='' onClick={() => router.push('auth/signin')}>
-                        <p className='font-light text-xs border rounded-lg p-0.5 sm:p-2 xl:p-1 sm:border-2 cursor-pointer'>sign in</p>
-                    </button>
-                </div>
+        <div className="hidden items-center gap-1 lg:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="rounded-lg px-2.5 py-2 text-sm font-semibold text-navy-800 transition-colors hover:bg-warm-100 hover:text-navy-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 xl:px-3"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
 
-                {/* Dropdown Menu */}
-                {menuOpen && (
-                    <div className="absolute top-full left-0 mt-2 w-[60vw] h-[40vh] bg-[#D4FFFD] shadow-lg rounded-lg p-2 z-50 animate-slideDown overflow-auto">
-                        <div id='pages' className='w-full h-full drop-shadow-2xl bg-white rounded-lg p-3 overflow-auto'>
-                            {["Home", "Dashboard", "Blog", "Gallery", "Courses", "FreeClasses", "AboutUs", "Terms&Conditions"].map((item, index) => (
-                                <div key={index} className='w-full'>
-                                    <p className='m-5 mb-5 font-[poppins] font-bold'>
-                                        <Link href={item == "Home" ? "/" : `/${item.toLowerCase()}`}>{item}</Link>
-                                    </p>
-                                    <hr />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                )}
-            </nav>
+        <div className="hidden items-center gap-2 lg:flex">
+          <Link
+            href="/auth/signin"
+            className="rounded-xl border border-warm-300 px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-700 hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          >
+            Sign in
+          </Link>
+          <Link
+            href="/#contact"
+            className="rounded-xl border border-navy-950 bg-navy-900 px-4 py-2 text-sm font-semibold text-warm-50 shadow-subtle transition-colors hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          >
+            Book a demo
+          </Link>
+        </div>
 
-            {/* Animation for dropdown */}
-            <style jsx>{`
-                .animate-slideDown {
-                    animation: slideDown 0.3s ease forwards;
-                }
+        <button
+          type="button"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-navy-950 transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 lg:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        >
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
-                @keyframes slideDown {
-                    from {
-                        opacity: 0;
-                        transform: translateY(-10px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0px);
-                    }
-                }
-            `}</style>
-        </>
-    );
+      {menuOpen && (
+        <div className="border-t border-warm-200 bg-white px-4 py-3 shadow-card lg:hidden">
+          <div className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/auth/signin"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg px-3 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 sm:col-span-2"
+            >
+              Sign in to your dashboard
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
 };
 
 export default Navbar;

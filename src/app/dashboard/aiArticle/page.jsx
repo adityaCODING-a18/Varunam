@@ -9,15 +9,6 @@ export const metadata = {
   openGraph: {
     title: 'Post Your Article powered by AI | Varunam',
     description: 'Share your knowledge by submitting an article to Varunam’s educational blog.',
-    url: 'https://yourdomain.com/article',
-    images: [
-      {
-        url: 'https://yourdomain.com/og/article-post.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Post an Article',
-      },
-    ],
     type: 'website',
   },
 };

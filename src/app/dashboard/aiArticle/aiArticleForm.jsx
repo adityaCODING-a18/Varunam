@@ -197,19 +197,24 @@ The final result should feel like it was written by a world-class expert who can
   }
 
   return (
-    <div className='bg-[#D4FFFD] w-screen min-h-screen overflow-x-hidden text-black font-[poppins]'>
+    <div className='min-h-screen overflow-x-hidden bg-warm-100 text-navy-950'>
       <Navbar />
-      <div className="mt-10 flex flex-col items-center justify-center h-full">
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col items-center justify-center space-y-4">
+      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+      <div className="mb-8 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">Writing assistant</p>
+        <h1 className="mt-2 font-display text-2xl font-black text-navy-950 sm:text-3xl">Create an article with AI</h1>
+      </div>
+      <div className="flex flex-col items-center justify-center">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex w-full flex-col items-center justify-center space-y-4 rounded-3xl border border-warm-200 bg-white p-5 shadow-card sm:p-8">
           <div className="flex flex-col items-center gap-5">
-            <label className="mx-5 sm:m-0 text-gray-600 self-start">Enter keyword of your topic. so, that varunam's Ai can help you to give you best and unique ideas for your article</label>
+            <label className="self-start text-sm leading-relaxed text-navy-700">Enter a topic keyword and Varunam’s AI will suggest article ideas.</label>
             <div>
               <FaSearch className='inline mr-2' />
               <input
                 type="text"
                 placeholder="type your keyword here..."
                 {...register("keyword", { required: true })}
-                className="border-2 border-gray-300 rounded-md p-2 w-[60vw] inline"
+                className="w-full rounded-xl border border-warm-300 p-3 text-navy-950 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200 sm:w-[min(60vw,36rem)]"
               />
             </div>
             {errors.keyword && <span className="text-red-500">Keyword is required</span>}
@@ -218,25 +223,25 @@ The final result should feel like it was written by a world-class expert who can
               <div className="relative flex flex-col items-center justify-center mt-8 space-y-4">
 
                 {/* Moving gradient background glow */}
-                <div className="absolute w-40 h-40 bg-gradient-to-r from-cyan-400 via-blue-600 to-purple-500 
+                <div className="absolute w-40 h-40 bg-gradient-to-r from-gold-200 via-gold-500 to-navy-700
                     rounded-full blur-3xl opacity-60 animate-[spin_6s_linear_infinite]"></div>
 
                 {/* Core AI pulse */}
                 <div className="relative flex items-center justify-center">
-                  <div className="absolute w-16 h-16 bg-blue-400 rounded-full opacity-70 blur-sm animate-ping"></div>
-                  <div className="relative w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-400 
-                      rounded-full shadow-[0_0_20px_rgba(59,130,246,0.8)] animate-pulse"></div>
+                  <div className="absolute w-16 h-16 bg-gold-300 rounded-full opacity-70 blur-sm animate-ping"></div>
+                  <div className="relative w-10 h-10 bg-gradient-to-r from-gold-600 to-gold-300
+                      rounded-full shadow-brass-glow animate-pulse"></div>
                 </div>
 
                 {/* Typing dots (AI processing effect) */}
                 <div className="flex space-x-2 mt-3">
-                  <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
-                  <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-                  <div className="w-3 h-3 bg-purple-500 rounded-full animate-bounce"></div>
+                  <div className="w-3 h-3 bg-gold-300 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                  <div className="w-3 h-3 bg-gold-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                  <div className="w-3 h-3 bg-navy-700 rounded-full animate-bounce"></div>
                 </div>
 
                 {/* Text below */}
-                <p className="text-blue-700 font-semibold tracking-wide animate-pulse">
+                <p className="text-navy-800 font-semibold tracking-wide animate-pulse">
                   ⚡ Varunam’s AI is decoding your keyword...
                 </p>
               </div>
@@ -248,7 +253,7 @@ The final result should feel like it was written by a world-class expert who can
         <div className="mt-10 w-[90vw] sm:w-[80vw] max-w-3xl px-2">
           {topics.length > 0 && (
             <>
-              <h2 className="text-xl sm:text-2xl font-semibold mb-4 text-center text-blue-700">
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center text-navy-900">
                 Generated Article Ideas ✨
               </h2>
 
@@ -257,7 +262,7 @@ The final result should feel like it was written by a world-class expert who can
                   <li
                     key={index}
                     className="flex flex-col sm:flex-row sm:items-center sm:justify-between 
-                       text-gray-800 bg-white/70 p-3 rounded-md shadow-sm 
+                       text-navy-800 bg-white p-3 rounded-xl border border-warm-200 shadow-subtle
                        hover:shadow-lg transition-all duration-300"
                   >
                     {/* Topic text */}
@@ -269,16 +274,16 @@ The final result should feel like it was written by a world-class expert who can
                     <div className="flex flex-wrap gap-2 justify-end">
                       <button
                         onClick={() => generateArticle(topic)}
-                        className="text-xs sm:text-sm bg-blue-500 hover:bg-blue-600 text-white 
-                           px-3 py-1 rounded-md transition"
+                        className="text-xs sm:text-sm bg-navy-900 hover:bg-navy-800 text-white
+                           px-3 py-2 rounded-lg transition"
                       >
                         Generate ✨
                       </button>
 
                       <button
                         onClick={() => copyToClipboard(topic, index)}
-                        className="text-xs sm:text-sm bg-blue-500 hover:bg-blue-600 text-white 
-                           px-3 py-1 rounded-md transition"
+                        className="text-xs sm:text-sm bg-navy-900 hover:bg-navy-800 text-white
+                           px-3 py-2 rounded-lg transition"
                       >
                         {copiedIndex === index ? "Copied!" : "Copy"}
                       </button>
@@ -295,36 +300,36 @@ The final result should feel like it was written by a world-class expert who can
           <div ref={primeLoader} className="relative flex flex-col items-center justify-center mt-20 space-y-4">
 
             {/* Moving gradient background glow */}
-            <div className="absolute w-40 h-40 bg-gradient-to-r from-cyan-400 via-blue-600 to-purple-500 
+            <div className="absolute w-40 h-40 bg-gradient-to-r from-gold-200 via-gold-500 to-navy-700
                     rounded-full blur-3xl opacity-60 animate-[spin_6s_linear_infinite]"></div>
 
             {/* Core AI pulse */}
             <div className="relative flex items-center justify-center">
-              <div className="absolute w-16 h-16 bg-blue-400 rounded-full opacity-70 blur-sm animate-ping"></div>
-              <div className="relative w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-400 
-                      rounded-full shadow-[0_0_20px_rgba(59,130,246,0.8)] animate-pulse"></div>
+              <div className="absolute w-16 h-16 bg-gold-300 rounded-full opacity-70 blur-sm animate-ping"></div>
+              <div className="relative w-10 h-10 bg-gradient-to-r from-gold-600 to-gold-300
+                      rounded-full shadow-brass-glow animate-pulse"></div>
             </div>
 
             {/* Typing dots (AI processing effect) */}
             <div className="flex space-x-2 mt-3">
-              <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
-              <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-              <div className="w-3 h-3 bg-purple-500 rounded-full animate-bounce"></div>
+              <div className="w-3 h-3 bg-gold-300 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+              <div className="w-3 h-3 bg-gold-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+              <div className="w-3 h-3 bg-navy-700 rounded-full animate-bounce"></div>
             </div>
 
             {/* Text below */}
-            <p className="text-blue-700 font-semibold tracking-wide animate-pulse">
+            <p className="text-navy-800 font-semibold tracking-wide animate-pulse">
               ⚡ Varunam’s AI is Generating your Legendary Article...
             </p>
           </div>
         )}
 
-        <hr className="m-5 h-1 w-full rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-pulse border-0" />
+        <hr className="m-5 h-px w-full border-0 bg-warm-300" />
 
         {/* 👇 Show Generated Article */}
         {isgenerated && !primeLoading && (
           <div className="mt-40 w-[90vw] sm:w-[80vw] max-w-3xl px-2 mb-10">
-            <h2 className="text-xl sm:text-2xl font-semibold mb-4 text-center text-blue-700">
+            <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center text-navy-900">
               {article.title}
             </h2>
             {/* Ai Generated Article Banner */}
@@ -348,7 +353,7 @@ The final result should feel like it was written by a world-class expert who can
               </div>
             )}
 
-            <div className="bg-white/70 p-5 rounded-md shadow-md whitespace-pre-line text-gray-800">
+            <div className="rounded-2xl border border-warm-200 bg-white p-5 text-navy-800 shadow-subtle whitespace-pre-line">
               {article.content}
             </div>
           </div>
@@ -359,35 +364,36 @@ The final result should feel like it was written by a world-class expert who can
           <div className="relative flex flex-col items-center justify-center mt-2 space-y-4">
 
             {/* Moving gradient background glow */}
-            <div className="absolute w-40 h-40 bg-gradient-to-r from-cyan-400 via-blue-600 to-purple-500 
+            <div className="absolute w-40 h-40 bg-gradient-to-r from-gold-200 via-gold-500 to-navy-700
                     rounded-full blur-3xl opacity-60 animate-[spin_6s_linear_infinite]"></div>
 
             {/* Core AI pulse */}
             <div className="relative flex items-center justify-center">
-              <div className="absolute w-16 h-16 bg-blue-400 rounded-full opacity-70 blur-sm animate-ping"></div>
-              <div className="relative w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-400 
-                      rounded-full shadow-[0_0_20px_rgba(59,130,246,0.8)] animate-pulse"></div>
+              <div className="absolute w-16 h-16 bg-gold-300 rounded-full opacity-70 blur-sm animate-ping"></div>
+              <div className="relative w-10 h-10 bg-gradient-to-r from-gold-600 to-gold-300
+                      rounded-full shadow-brass-glow animate-pulse"></div>
             </div>
 
             {/* Typing dots (AI processing effect) */}
             <div className="flex space-x-2 mt-3">
-              <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
-              <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-              <div className="w-3 h-3 bg-purple-500 rounded-full animate-bounce"></div>
+              <div className="w-3 h-3 bg-gold-300 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+              <div className="w-3 h-3 bg-gold-500 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+              <div className="w-3 h-3 bg-navy-700 rounded-full animate-bounce"></div>
             </div>
 
             {/* Text below */}
-            <p className="text-blue-700 font-semibold tracking-wide animate-pulse">
+            <p className="text-navy-800 font-semibold tracking-wide animate-pulse">
               ⚡ Uploading your Article to Varunam...
             </p>
           </div>
         )}
 
-        {!loading && (<button className="m-10 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600" onClick={() => uploadArticle()}>
+        {!loading && (<button className="m-10 rounded-xl border border-navy-950 bg-navy-900 px-6 py-3 font-semibold text-white shadow-card transition hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2" onClick={() => uploadArticle()}>
           Upload
         </button>)}
 
       </div>
+      </main>
     </div>
   )
 }

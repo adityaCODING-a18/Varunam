@@ -35,13 +35,13 @@ const Dashboard = () => {
     checkMembership();
   }, [session]);
 
-  if (status === 'loading') return <p>Loading...</p>;
+  if (status === 'loading') return <p className="min-h-screen bg-warm-100 p-10 text-center font-semibold text-navy-700">Loading your dashboard…</p>;
 
   console.log("ClientData ",ClientData)
 
   return (
     <>
-      <div id="main-container" className="bg-[#D4FFFD] w-screen h-screen overflow-x-hidden m-0 p-0 text-black">
+      <div id="main-container" className="min-h-screen overflow-x-hidden bg-warm-100 text-navy-950">
         <Navbar />
         <GreetHello isTeamMember={isTeamMember}/>
         <UserLook fullname={ClientData.fullname} username={ClientData.username} img={ClientData.avatar} teamMember={isTeamMember}/>

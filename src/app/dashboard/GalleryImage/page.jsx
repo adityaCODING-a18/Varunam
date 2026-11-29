@@ -7,15 +7,6 @@ export const metadata = {
   openGraph: {
     title: 'Upload to Varunam Gallery',
     description: 'Post your photos directly to our community gallery.',
-    url: 'https://yourdomain.com/gallery',
-    images: [
-      {
-        url: 'https://yourdomain.com/og/gallery.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Gallery Upload Preview',
-      },
-    ],
     type: 'website',
   },
 };
