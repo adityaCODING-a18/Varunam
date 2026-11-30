@@ -31,13 +31,14 @@
   --color-text-main: #081422;
   --color-text-muted: #475569;
 
-  --font-poppins: var(--font-poppins);
-  --font-montserrat: var(--font-montserrat);
-  --font-inter: var(--font-inter);
-  --font-lato: var(--font-lato);
-  --font-oswald: var(--font-oswald);
-  --font-roboto: var(--font-roboto);
-  --font-orbitron: var(--font-orbitron);
+  --font-poppins: Arial, Helvetica, sans-serif;
+  --font-montserrat: Arial, Helvetica, sans-serif;
+  --font-inter: Inter, Arial, sans-serif;
+  --font-lato: Arial, Helvetica, sans-serif;
+  --font-oswald: Impact, "Arial Narrow", sans-serif;
+  --font-roboto: Arial, Helvetica, sans-serif;
+  --font-orbitron: "Arial Narrow", Arial, sans-serif;
+  --font-rowdies: Arial, Helvetica, sans-serif;
 }
 
 .font-poppins {
@@ -71,8 +72,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Consolas, monospace;
 
   --color-navy-950: #06121E;
   --color-navy-900: #0B1B2D;
