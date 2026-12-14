@@ -65,7 +65,7 @@ export const Hero = ({
             >
               <Badge variant="warm" size="md">
                 <Compass className="w-3.5 h-3.5 text-gold-600 shrink-0" />
-                <span>Director: Abhishek Kumar (Former Navy Officer)</span>
+                <span>Director: Abhishek Kumar (Ex. Naval Engg (I.Navy))</span>
               </Badge>
 
               <Badge variant="navy" size="md">
