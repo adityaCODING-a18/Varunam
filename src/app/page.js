@@ -51,7 +51,7 @@ export default function Home() {
         />
 
         {/* Step 15: Learning Experience Section */}
-        <LearningExperience />
+        {/* <LearningExperience /> */}
 
         {/* Step 14: Director's Profile Section */}
         <DirectorProfile
